@@ -122,8 +122,8 @@ class ReglesDeGestionTest extends DatabaseTest {
         assertThatThrownBy(() -> sql("INSERT INTO installation (capteur_id, site_id, date_pose) VALUES (?, 1, now())", installe))
                 .hasMessageStartingWith("RG2");
         assertThatThrownBy(() -> sql(
-                "INSERT INTO installation (capteur_id, site_id, date_pose) VALUES ('LH-009', 1, now())"))
-                .hasMessageStartingWith("RG1");  // LH-009 was stolen and retired in the demo year
+                "INSERT INTO installation (capteur_id, site_id, date_pose) VALUES ('MG-009', 1, now())"))
+                .hasMessageStartingWith("RG1");  // MG-009 was stolen and retired in the demo year
     }
 
     @Test

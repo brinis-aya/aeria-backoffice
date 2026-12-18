@@ -64,7 +64,7 @@ Les capteurs basse coût dérivent. Le module 2 l'a montré : leur biais par rap
 évolue. Chaque matin, le système calcule les échéances d'étalonnage. À 7 jours de l'échéance :
 
 - il ouvre un ticket préventif ;
-- le technicien place le capteur à côté d'une station de référence (Le Havre, FR05089 ou FR05090) pendant une
+- le technicien place le capteur à côté d'une station ou d'un analyseur de référence pendant une
   semaine ;
 - une régression linéaire capteur ↔ référence donne pente, ordonnée et R² ;
 - si l'étalonnage est conforme, les coefficients de correction sont enregistrés ; sinon un ticket « dérive »
@@ -136,7 +136,7 @@ traduits en messages lisibles, par exemple « RG6 : le technicien 1 n'a pas la c
 
 ### 5.3 Données de démonstration
 
-Pour que les indicateurs aient un sens, une **année d'exploitation** est simulée : 12 sites autour du Havre
+Pour que les indicateurs aient un sens, une **année d'exploitation** est simulée : 12 sites autour de Mostaganem
 (dont les 6 du module 1), 16 capteurs de 3 modèles, 7 techniciens (dont une ayant quitté l'entreprise), 10 pièces.
 
 L'historique est **rejoué jour par jour à travers les triggers** :
@@ -267,7 +267,7 @@ L'audit du module 5 a relevé plusieurs constats sur ce module. Ils ont été co
 
 ## 11. Lien avec les autres modules
 
-- **Module 1** : identifiants des capteurs communs (`LH-001`…). La supervision lit `/api/sensors` (dernier
+- **Module 1** : identifiants des capteurs communs (`MG-001`…). La supervision lit `/api/sensors` (dernier
   message, messages rejetés) quand `IOT_URL` est défini.
 - **Module 2** : les étalonnages par colocalisation utilisent les stations de référence de l'entrepôt.
 - **Module 5** : rôles, journalisation des actions et contraintes d'intégrité alimentent l'analyse de risques.

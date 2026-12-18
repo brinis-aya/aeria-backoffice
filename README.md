@@ -22,7 +22,7 @@ are enforced **in SQL** by PostgreSQL triggers and constraints.
 | **SQL** | schema with `CHECK`/exclusion constraints, 16 functions and 9 triggers, 7 KPI views, 11 business queries: [`src/main/resources/db/migration`](src/main/resources/db/migration), [`sql/requetes_metier.sql`](sql/requetes_metier.sql) |
 | **BPMN** | corrective maintenance, preventive calibration, sensor deployment: [`docs/bpmn`](docs/bpmn) (`.bpmn` files open in Camunda Modeler / bpmn.io) |
 | **Application** | Spring Boot 3.5 + Thymeleaf + JdbcTemplate (SQL-first, no ORM), two roles, read-only JSON API |
-| **Demo data** | one year of fleet life around Le Havre (12 sites, 16 sensors, 7 technicians, 150 tickets, 170 interventions), replayed **through** the triggers |
+| **Demo data** | one year of fleet life around Mostaganem (Algeria) (12 sites, 16 sensors, 7 technicians, 150 tickets, 170 interventions), replayed **through** the triggers |
 | **Tests** | 24 tests on a real PostgreSQL: one per management rule, plus roles, CSRF, ownership, account lockout and the security log |
 
 ![Data model (MCD)](docs/figures/mcd.svg)

@@ -36,7 +36,7 @@ CREATE TABLE modele_capteur (
 );
 
 CREATE TABLE capteur (
-    id                       VARCHAR(32) PRIMARY KEY,           -- identifiant MQTT (module 1), ex. LH-001
+    id                       VARCHAR(32) PRIMARY KEY,           -- identifiant MQTT (module 1), ex. MG-001
     numero_serie             VARCHAR(40) NOT NULL UNIQUE,
     modele_id                INTEGER NOT NULL REFERENCES modele_capteur(id),
     statut                   VARCHAR(16) NOT NULL DEFAULT 'en_stock'

@@ -30,7 +30,7 @@ seulement par l'application. Elles s'appliquent donc à tout client : l'applicat
 
 | Code | Libellé | Type | Contrainte |
 |---|---|---|---|
-| id_capteur | Identifiant MQTT du capteur (module 1) | VARCHAR(32) | identifiant, ex. `LH-001` |
+| id_capteur | Identifiant MQTT du capteur (module 1) | VARCHAR(32) | identifiant, ex. `MG-001` |
 | numero_serie | Numéro de série fabricant | VARCHAR(40) | unique |
 | statut (capteur) | État du capteur | VARCHAR(16) | en_stock, en_service, en_maintenance, hors_service, reforme |
 | derniere_communication | Horodatage du dernier message reçu | TIMESTAMPTZ | alimenté par la supervision |

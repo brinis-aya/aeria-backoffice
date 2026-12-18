@@ -1,5 +1,5 @@
 -- =====================================================================================
--- Jeu de démonstration : le parc du Havre et une année d'exploitation simulée.
+-- Jeu de démonstration : le parc de Mostaganem et une année d'exploitation simulée.
 -- L'historique est rejoué jour par jour À TRAVERS les règles de gestion (triggers) :
 -- il ne contient donc aucun état que l'application ne pourrait pas produire.
 -- Chargé uniquement avec le profil « demo » (spring.flyway.locations += classpath:db/demo).
@@ -9,23 +9,23 @@
 CREATE EXTENSION IF NOT EXISTS pgcrypto;  -- crypt()/gen_salt('bf') : hachage BCrypt des mots de passe de démo
 
 INSERT INTO zone (code, libelle) VALUES
-    ('LH-CENTRE', 'Le Havre centre'),
-    ('LH-PORT',   'Zone portuaire et industrielle'),
-    ('LH-NORD',   'Plateau nord et communes limitrophes');
+    ('MG-CENTRE', 'Mostaganem centre'),
+    ('MG-PORT',   'Zone portuaire et industrielle'),
+    ('MG-NORD',   'Ouest, front de mer et communes limitrophes');
 
 INSERT INTO site (code, nom, adresse, commune, latitude, longitude, environnement, zone_code) VALUES
-    ('S01', 'Hôtel de Ville',          'Place de l''Hôtel de Ville',  'Le Havre',            49.49380, 0.10770, 'urbain',     'LH-CENTRE'),
-    ('S02', 'Boulevard de Strasbourg', 'Bd de Strasbourg',            'Le Havre',            49.49200, 0.11800, 'trafic',     'LH-CENTRE'),
-    ('S03', 'Port - Quai de l''Europe', 'Quai de l''Europe',          'Le Havre',            49.47500, 0.13000, 'industriel', 'LH-PORT'),
-    ('S04', 'Zone industrielle',       'Route industrielle',          'Le Havre',            49.46600, 0.19000, 'industriel', 'LH-PORT'),
-    ('S05', 'Sainte-Adresse',          'Rue Reine Elisabeth',         'Sainte-Adresse',      49.50900, 0.08400, 'urbain',     'LH-NORD'),
-    ('S06', 'Montivilliers',           'Place François Mitterrand',   'Montivilliers',       49.54500, 0.18800, 'rural',      'LH-NORD'),
-    ('S07', 'Gare',                    'Cours de la République',      'Le Havre',            49.49250, 0.12550, 'trafic',     'LH-CENTRE'),
-    ('S08', 'Harfleur',                'Place Victor Hugo',           'Harfleur',            49.50600, 0.19800, 'urbain',     'LH-PORT'),
-    ('S09', 'Gonfreville-l''Orcher',   'Rue Maurice Thorez',          'Gonfreville-l''Orcher', 49.48000, 0.23300, 'industriel', 'LH-PORT'),
-    ('S10', 'Campus Lebon',            'Rue Philippe Lebon',          'Le Havre',            49.49800, 0.12900, 'urbain',     'LH-CENTRE'),
-    ('S11', 'Octeville-sur-Mer',       'Route de Cauville',           'Octeville-sur-Mer',   49.55600, 0.11500, 'rural',      'LH-NORD'),
-    ('S12', 'Caucriauville',           'Rue de Verdun',               'Le Havre',            49.51500, 0.16500, 'urbain',     'LH-NORD');
+    ('S01','Centre-ville', 'Place du 1er Novembre', 'Mostaganem', 35.93110, 0.08920, 'urbain',     'MG-CENTRE'),
+    ('S02','Route nationale 11', 'RN11, entrée est', 'Mostaganem', 35.92620, 0.10040, 'trafic',     'MG-CENTRE'),
+    ('S03','Port de Mostaganem', 'Quai du port', 'Mostaganem', 35.93750, 0.07900, 'industriel', 'MG-PORT'),
+    ('S04','Zone industrielle', 'Zone industrielle', 'Mostaganem', 35.89900, 0.12500, 'industriel', 'MG-PORT'),
+    ('S05','Salamandre', 'Front de mer', 'Mostaganem', 35.91650, 0.05700, 'urbain',     'MG-NORD'),
+    ('S06','Mazagran', 'Centre', 'Mazagran', 35.89600, 0.07100, 'rural',      'MG-NORD'),
+    ('S07','Gare routière', 'Gare routière', 'Mostaganem', 35.92800, 0.09500, 'trafic',     'MG-CENTRE'),
+    ('S08','Sayada', 'Centre', 'Sayada', 35.94600, 0.14800, 'urbain',     'MG-PORT'),
+    ('S09','Zone d''activités Est', 'Zone d''activités', 'Mostaganem', 35.91000, 0.14200, 'industriel', 'MG-PORT'),
+    ('S10','Campus de Kharouba', 'Université de Kharouba', 'Mostaganem', 35.92050, 0.11700, 'urbain',     'MG-CENTRE'),
+    ('S11','Hassi Mamèche', 'Centre', 'Hassi Mamèche', 35.85400, 0.07600, 'rural',      'MG-NORD'),
+    ('S12','Tigditt', 'Quartier de Tigditt', 'Mostaganem', 35.93600, 0.09300, 'urbain',     'MG-NORD');
 
 INSERT INTO modele_capteur (fabricant, nom, polluants, periodicite_etalonnage_j, duree_vie_mois, prix_unitaire) VALUES
     ('Aeria', 'Station v1 (ESP32, SPS30, NO2-B43F, OX-B431)', 'pm25,pm10,no2,o3', 90,  36, 420.00),
@@ -33,23 +33,23 @@ INSERT INTO modele_capteur (fabricant, nom, polluants, periodicite_etalonnage_j,
     ('Aeria', 'Station v2 (ESP32-S3, SPS30, NO2-B43F)',       'pm25,pm10,no2',    120, 48, 380.00);
 
 INSERT INTO capteur (id, numero_serie, modele_id, date_achat, version_firmware) VALUES
-    ('LH-001', 'AE1-2025-0001', 1, '2025-10-20', '1.4.2'), ('LH-002', 'AE1-2025-0002', 1, '2025-10-20', '1.4.2'),
-    ('LH-003', 'AE1-2025-0003', 1, '2025-10-20', '1.4.2'), ('LH-004', 'AE1-2025-0004', 1, '2025-10-20', '1.4.2'),
-    ('LH-005', 'AE1-2025-0005', 1, '2025-10-20', '1.4.2'), ('LH-006', 'AE1-2025-0006', 1, '2025-10-20', '1.4.2'),
-    ('LH-007', 'AEM-2025-0101', 2, '2025-11-28', '0.9.8'), ('LH-008', 'AEM-2025-0102', 2, '2025-11-28', '0.9.8'),
-    ('LH-009', 'AEM-2025-0103', 2, '2025-11-28', '0.9.8'), ('LH-010', 'AEM-2025-0104', 2, '2025-11-28', '0.9.8'),
-    ('LH-011', 'AEM-2025-0105', 2, '2025-11-28', '0.9.8'), ('LH-012', 'AEM-2025-0106', 2, '2025-11-28', '0.9.8'),
-    ('LH-013', 'AE2-2026-0201', 3, '2026-04-15', '2.0.1'), ('LH-014', 'AE2-2026-0202', 3, '2026-04-15', '2.0.1'),
-    ('LH-015', 'AE2-2026-0203', 3, '2026-09-30', '2.1.0'), ('LH-016', 'AE2-2026-0204', 3, '2026-09-30', '2.1.0');
+    ('MG-001', 'AE1-2025-0001', 1, '2025-10-20', '1.4.2'), ('MG-002', 'AE1-2025-0002', 1, '2025-10-20', '1.4.2'),
+    ('MG-003', 'AE1-2025-0003', 1, '2025-10-20', '1.4.2'), ('MG-004', 'AE1-2025-0004', 1, '2025-10-20', '1.4.2'),
+    ('MG-005', 'AE1-2025-0005', 1, '2025-10-20', '1.4.2'), ('MG-006', 'AE1-2025-0006', 1, '2025-10-20', '1.4.2'),
+    ('MG-007', 'AEM-2025-0101', 2, '2025-11-28', '0.9.8'), ('MG-008', 'AEM-2025-0102', 2, '2025-11-28', '0.9.8'),
+    ('MG-009', 'AEM-2025-0103', 2, '2025-11-28', '0.9.8'), ('MG-010', 'AEM-2025-0104', 2, '2025-11-28', '0.9.8'),
+    ('MG-011', 'AEM-2025-0105', 2, '2025-11-28', '0.9.8'), ('MG-012', 'AEM-2025-0106', 2, '2025-11-28', '0.9.8'),
+    ('MG-013', 'AE2-2026-0201', 3, '2026-04-15', '2.0.1'), ('MG-014', 'AE2-2026-0202', 3, '2026-04-15', '2.0.1'),
+    ('MG-015', 'AE2-2026-0203', 3, '2026-09-30', '2.1.0'), ('MG-016', 'AE2-2026-0204', 3, '2026-09-30', '2.1.0');
 
 INSERT INTO technicien (matricule, nom, prenom, email, telephone, zone_code, actif, date_embauche) VALUES
-    ('T001', 'Lefèvre',  'Camille', 'camille.lefevre@aeria.example',  '02 35 00 00 01', 'LH-CENTRE', TRUE,  '2024-03-01'),
-    ('T002', 'Benali',   'Yanis',   'yanis.benali@aeria.example',     '02 35 00 00 02', 'LH-CENTRE', TRUE,  '2025-01-06'),
-    ('T003', 'Morel',    'Inès',    'ines.morel@aeria.example',       '02 35 00 00 03', 'LH-PORT',   TRUE,  '2023-09-11'),
-    ('T004', 'Duval',    'Hugo',    'hugo.duval@aeria.example',       '02 35 00 00 04', 'LH-PORT',   TRUE,  '2025-06-02'),
-    ('T005', 'Nguyen',   'Léa',     'lea.nguyen@aeria.example',       '02 35 00 00 05', 'LH-NORD',   TRUE,  '2024-11-18'),
-    ('T006', 'Girard',   'Thomas',  'thomas.girard@aeria.example',    '02 35 00 00 06', 'LH-NORD',   TRUE,  '2025-09-01'),
-    ('T007', 'Martin',   'Julie',   'julie.martin@aeria.example',     '02 35 00 00 07', 'LH-PORT',   FALSE, '2022-02-14');
+    ('T001', 'Lefèvre',  'Camille', 'camille.lefevre@aeria.example',  '02 35 00 00 01', 'MG-CENTRE', TRUE,  '2024-03-01'),
+    ('T002', 'Benali',   'Yanis',   'yanis.benali@aeria.example',     '02 35 00 00 02', 'MG-CENTRE', TRUE,  '2025-01-06'),
+    ('T003', 'Morel',    'Inès',    'ines.morel@aeria.example',       '02 35 00 00 03', 'MG-PORT',   TRUE,  '2023-09-11'),
+    ('T004', 'Duval',    'Hugo',    'hugo.duval@aeria.example',       '02 35 00 00 04', 'MG-PORT',   TRUE,  '2025-06-02'),
+    ('T005', 'Nguyen',   'Léa',     'lea.nguyen@aeria.example',       '02 35 00 00 05', 'MG-NORD',   TRUE,  '2024-11-18'),
+    ('T006', 'Girard',   'Thomas',  'thomas.girard@aeria.example',    '02 35 00 00 06', 'MG-NORD',   TRUE,  '2025-09-01'),
+    ('T007', 'Martin',   'Julie',   'julie.martin@aeria.example',     '02 35 00 00 07', 'MG-PORT',   FALSE, '2022-02-14');
 
 INSERT INTO technicien_competence (technicien_id, competence_code, niveau) VALUES
     (1, 'ELEC', 3), (1, 'RESEAU', 2), (1, 'METRO', 2),
@@ -240,14 +240,14 @@ BEGIN
         IF v_jour = DATE '2026-05-20' THEN
             PERFORM pg_temp.a_l_heure('2026-05-20 08:10+02');
             INSERT INTO ticket (capteur_id, type_code, origine, titre, description, ouvert_le, ouvert_par)
-            VALUES ('LH-009', 'vandalisme', 'manuel', 'Capteur arraché',
+            VALUES ('MG-009', 'vandalisme', 'manuel', 'Capteur arraché',
                     'Signalé par la mairie de Gonfreville : boîtier et capteur volés.', '2026-05-20 08:10+02', 'responsable')
             ON CONFLICT (capteur_id, type_code) WHERE statut IN ('ouvert', 'assigne', 'en_cours') DO NOTHING;
         ELSIF v_jour = DATE '2026-05-21' THEN
             PERFORM pg_temp.a_l_heure('2026-05-21 10:00+02');
-            UPDATE installation SET date_depose = '2026-05-21 10:00+02' WHERE capteur_id = 'LH-009' AND date_depose IS NULL;
-            UPDATE capteur SET statut = 'reforme' WHERE id = 'LH-009';
-            INSERT INTO installation (capteur_id, site_id, date_pose) VALUES ('LH-013', 9, '2026-05-21 11:30+02');
+            UPDATE installation SET date_depose = '2026-05-21 10:00+02' WHERE capteur_id = 'MG-009' AND date_depose IS NULL;
+            UPDATE capteur SET statut = 'reforme' WHERE id = 'MG-009';
+            INSERT INTO installation (capteur_id, site_id, date_pose) VALUES ('MG-013', 9, '2026-05-21 11:30+02');
         END IF;
 
         -- traitement des tickets ouverts du jour (y compris ceux créés par les triggers)
@@ -274,23 +274,23 @@ BEGIN
                          messages_rejetes = (96 * greatest(1, (v_fin_simulation::date - i.date_pose::date)) * random() * 0.02)::bigint
     FROM installation i WHERE i.capteur_id = c.id AND i.date_depose IS NULL;
     -- deux situations que la supervision détectera au premier passage
-    UPDATE capteur SET derniere_communication = v_fin_simulation - INTERVAL '3 hours' WHERE id = 'LH-011';
-    UPDATE capteur SET messages_rejetes = (messages_recus * 0.071)::bigint WHERE id = 'LH-004';
+    UPDATE capteur SET derniere_communication = v_fin_simulation - INTERVAL '3 hours' WHERE id = 'MG-011';
+    UPDATE capteur SET messages_rejetes = (messages_recus * 0.071)::bigint WHERE id = 'MG-004';
 
     -- travail en cours au moment de la démonstration
     PERFORM pg_temp.a_l_heure(v_fin_simulation - INTERVAL '5 hours');
     INSERT INTO ticket (capteur_id, type_code, origine, titre, description, ouvert_le, ouvert_par)
-    VALUES ('LH-002', 'panne', 'manuel', 'Ventilateur du capteur bruyant puis arrêté',
+    VALUES ('MG-002', 'panne', 'manuel', 'Ventilateur du capteur bruyant puis arrêté',
             'Signalé par un riverain via le formulaire de contact.', v_fin_simulation - INTERVAL '5 hours', 'responsable')
     ON CONFLICT (capteur_id, type_code) WHERE statut IN ('ouvert', 'assigne', 'en_cours') DO NOTHING;
     PERFORM pg_temp.a_l_heure(v_fin_simulation - INTERVAL '26 hours');
     INSERT INTO ticket (capteur_id, type_code, origine, titre, description, ouvert_le, ouvert_par)
-    VALUES ('LH-012', 'vandalisme', 'manuel', 'Boîtier tagué, grille d''aération obstruée', NULL,
+    VALUES ('MG-012', 'vandalisme', 'manuel', 'Boîtier tagué, grille d''aération obstruée', NULL,
             v_fin_simulation - INTERVAL '26 hours', 'responsable')
     ON CONFLICT (capteur_id, type_code) WHERE statut IN ('ouvert', 'assigne', 'en_cours') DO NOTHING;
     INSERT INTO intervention (ticket_id, technicien_id, nature, planifiee_le)
     SELECT t.id, 6, 'corrective', date_trunc('day', v_fin_simulation) + INTERVAL '1 day 9 hours'
-    FROM ticket t WHERE t.capteur_id = 'LH-012' AND t.statut = 'ouvert';
+    FROM ticket t WHERE t.capteur_id = 'MG-012' AND t.statut = 'ouvert';
     PERFORM pg_temp.a_l_heure(v_fin_simulation);
     PERFORM planifier_etalonnages(v_fin_simulation);
 

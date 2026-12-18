@@ -41,8 +41,8 @@ class WebSecuriteTest extends DatabaseTest {
         mvc.perform(get("/").with(user(RESPONSABLE))).andExpect(status().isOk())
                 .andExpect(content().string(Matchers.containsString("disponibilité moyenne")));
         mvc.perform(get("/capteurs").with(user(CAMILLE))).andExpect(status().isOk())
-                .andExpect(content().string(Matchers.containsString("LH-001")));
-        for (String page : new String[] {"/tickets", "/tickets?filtre=tous", "/techniciens", "/stock", "/capteurs/LH-009"}) {
+                .andExpect(content().string(Matchers.containsString("MG-001")));
+        for (String page : new String[] {"/tickets", "/tickets?filtre=tous", "/techniciens", "/stock", "/capteurs/MG-009"}) {
             mvc.perform(get(page).with(user(RESPONSABLE))).andExpect(status().isOk());
         }
         int t = jdbc.queryForObject("SELECT max(id) FROM ticket", Integer.class);
@@ -59,7 +59,7 @@ class WebSecuriteTest extends DatabaseTest {
     @Test
     void sans_jeton_csrf_toute_ecriture_est_refusee() throws Exception {
         mvc.perform(post("/tickets/nouveau").with(user(RESPONSABLE))
-                .param("capteur", "LH-001").param("type", "installation").param("titre", "x"))
+                .param("capteur", "MG-001").param("type", "installation").param("titre", "x"))
                 .andExpect(status().isForbidden());
     }
 
