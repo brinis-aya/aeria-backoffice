@@ -204,9 +204,9 @@ BEGIN
     -- mise en service du parc
     PERFORM pg_temp.a_l_heure('2025-11-17 09:00+01');
     INSERT INTO installation (capteur_id, site_id, date_pose)
-    SELECT 'LH-00' || n, n, TIMESTAMPTZ '2025-11-17 09:00+01' + (n - 1) * INTERVAL '1 day' FROM generate_series(1, 6) n;
+    SELECT 'MG-00' || n, n, TIMESTAMPTZ '2025-11-17 09:00+01' + (n - 1) * INTERVAL '1 day' FROM generate_series(1, 6) n;
     INSERT INTO installation (capteur_id, site_id, date_pose)
-    SELECT 'LH-' || lpad(n::text, 3, '0'), n, TIMESTAMPTZ '2025-12-08 10:00+01' + (n - 7) * INTERVAL '2 days'
+    SELECT 'MG-' || lpad(n::text, 3, '0'), n, TIMESTAMPTZ '2025-12-08 10:00+01' + (n - 7) * INTERVAL '2 days'
     FROM generate_series(7, 12) n;
 
     v_jour := DATE '2025-11-18';
