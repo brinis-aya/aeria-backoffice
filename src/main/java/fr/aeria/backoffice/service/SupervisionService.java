@@ -81,13 +81,14 @@ public class SupervisionService {
             int updated = 0;
             for (Map<String, Object> s : sensors) {
                 Object last = s.get("lastSeen");
+                // Module 1 counts accepted and rejected messages apart; here "reçus" is the total (RG14, rejection rate).
+                long rejetes = ((Number) s.getOrDefault("rejectedCount", 0)).longValue();
+                long recus = ((Number) s.getOrDefault("messageCount", 0)).longValue() + rejetes;
                 updated += jdbc.update("""
                         UPDATE capteur SET derniere_communication = ?, messages_recus = ?, messages_rejetes = ?
                         WHERE id = ?""",
                         last == null ? null : Timestamp.from(Instant.parse(last.toString())),
-                        ((Number) s.getOrDefault("messageCount", 0)).longValue(),
-                        ((Number) s.getOrDefault("rejectedCount", 0)).longValue(),
-                        s.get("id"));
+                        recus, rejetes, s.get("id"));
             }
             return updated;
         } catch (RuntimeException e) {
