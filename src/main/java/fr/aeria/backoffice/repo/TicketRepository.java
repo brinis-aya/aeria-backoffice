@@ -86,11 +86,11 @@ public class TicketRepository {
     }
 
     public void planifier(String login, int ticketId, int technicienId, LocalDateTime quand) {
-        db.asUser(login, () -> jdbc.update("""
+        db.asUser(login, () -> exigerTicket(jdbc.update("""
                 INSERT INTO intervention (ticket_id, technicien_id, nature, planifiee_le)
                 SELECT t.id, ?, CASE t.type_code WHEN 'etalonnage' THEN 'preventive'
                                                  WHEN 'installation' THEN 'installation' ELSE 'corrective' END, ?
-                FROM ticket t WHERE t.id = ?""", technicienId, Timestamp.valueOf(quand), ticketId));
+                FROM ticket t WHERE t.id = ?""", technicienId, Timestamp.valueOf(quand), ticketId)));
     }
 
     public void demarrer(AeriaUser user, int interventionId) {
@@ -126,7 +126,14 @@ public class TicketRepository {
     }
 
     public void changerStatut(String login, int ticketId, String statut) {
-        db.asUser(login, () -> jdbc.update("UPDATE ticket SET statut = ? WHERE id = ?", statut, ticketId));
+        db.asUser(login, () -> exigerTicket(jdbc.update("UPDATE ticket SET statut = ? WHERE id = ?", statut, ticketId)));
+    }
+
+    /** No row written: the ticket of the URL does not exist. */
+    private static void exigerTicket(int lignes) {
+        if (lignes == 0) {
+            throw new BusinessRuleException("Ticket inconnu.");
+        }
     }
 
     private void checkOwner(AeriaUser user, int interventionId) {

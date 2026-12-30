@@ -74,6 +74,9 @@ public class TicketController {
                         @RequestParam(required = false) Integer priorite, @RequestParam String titre,
                         @RequestParam(required = false) String description, RedirectAttributes ra) {
         try {
+            if (titre.isBlank()) {
+                throw new BusinessRuleException("Le titre est obligatoire.");
+            }
             int id = tickets.create(user.getUsername(), capteur, type, priorite, titre.strip(),
                     description == null || description.isBlank() ? null : description.strip());
             ra.addFlashAttribute("ok", "Ticket n° " + id + " créé.");
