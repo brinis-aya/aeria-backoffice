@@ -215,7 +215,7 @@ Sécurité :
 
 ## 8. Tests
 
-24 tests JUnit sur une **vraie base PostgreSQL**, recréée à chaque exécution (migrations et année de
+34 tests JUnit sur une **vraie base PostgreSQL**, recréée à chaque exécution (migrations et année de
 démonstration). Les règles sont des triggers : une base en mémoire de type H2 ne les exécuterait pas.
 
 - **12 tests de règles** :
@@ -228,7 +228,12 @@ démonstration). Les règles sont des triggers : une base en mémoire de type H2
   non falsifiable par un identifiant contenant un saut de ligne ;
 - **7 tests web** : redirection vers la connexion, affichage des pages, interdictions par rôle, CSRF, technicien
   qui tente de démarrer l'intervention d'un collègue (403), message d'erreur RG3 remonté à l'utilisateur, API en
-  HTTP Basic.
+  HTTP Basic ;
+- **4 tests du cycle d'un ticket par les formulaires** : planifier, démarrer, terminer, rouvrir ; une pièce en
+  rupture annule toute la saisie ; un ticket inconnu ou un titre vide donne un message d'erreur ;
+- **3 tests de supervision**, l'API du module 1 étant jouée par un petit serveur HTTP : taux de rejet calculé
+  sur tous les messages, capteur dont tout est rejeté, module 1 en panne ;
+- **3 tests de mise en forme** : dates à l'heure française, nombres, libellés.
 
 En CI (GitHub Actions), un conteneur PostgreSQL de service exécute les tests, les 11 requêtes métier et la
 validation XML des fichiers BPMN et SVG, puis construit l'image Docker.

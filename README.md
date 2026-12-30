@@ -23,7 +23,7 @@ are enforced **in SQL** by PostgreSQL triggers and constraints.
 | **BPMN** | corrective maintenance, preventive calibration, sensor deployment: [`docs/bpmn`](docs/bpmn) (`.bpmn` files open in Camunda Modeler / bpmn.io) |
 | **Application** | Spring Boot 3.5 + Thymeleaf + JdbcTemplate (SQL-first, no ORM), two roles, read-only JSON API |
 | **Demo data** | one year of fleet life around Mostaganem (Algeria) (12 sites, 16 sensors, 7 technicians, 150 tickets, 170 interventions), replayed **through** the triggers |
-| **Tests** | 24 tests on a real PostgreSQL: one per management rule, plus roles, CSRF, ownership, account lockout and the security log |
+| **Tests** | 34 tests, on a real PostgreSQL: one per management rule, the ticket life cycle through the forms, supervision fed by module 1, plus roles, CSRF, ownership, account lockout and the security log |
 
 ![Data model (MCD)](docs/figures/mcd.svg)
 
@@ -96,7 +96,7 @@ Set `IOT_URL` (e.g. `http://127.0.0.1:8081`) to pull sensor health from module 1
 ```bash
 docker run -d --name bo-test -p 127.0.0.1:5432:5432 -e POSTGRES_DB=backoffice_test \
   -e POSTGRES_USER=backoffice -e POSTGRES_PASSWORD=backoffice postgres:17-alpine
-mvn verify                                  # 24 tests (TEST_DB_URL overrides the default URL)
+mvn verify                                  # 34 tests (TEST_DB_URL overrides the default URL)
 docker rm -f bo-test
 ```
 
